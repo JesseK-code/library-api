@@ -1,6 +1,5 @@
 const jwt = require('jsonwebtoken');
-
-const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-in-prod';
+const { jwtSecret } = require('../src/config/env');
 
 function requireAuth(req, res, next) {
   const header = req.headers.authorization;
@@ -10,12 +9,11 @@ function requireAuth(req, res, next) {
 
   const token = header.slice(7);
   try {
-    const payload = jwt.verify(token, JWT_SECRET);
-    req.user = payload;
+    req.user = jwt.verify(token, jwtSecret);
     return next();
   } catch {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
 
-module.exports = { requireAuth, JWT_SECRET };
+module.exports = { requireAuth };

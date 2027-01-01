@@ -1,6 +1,7 @@
 const request = require('supertest');
 const app = require('../src/app');
-const { resetStore } = require('../src/store');
+const { initDb, resetStore } = require('../src/store');
+initDb(':memory:');
 
 async function registerAndLogin(email = 'alice@library.org', password = 'StrongPassword123') {
   await request(app).post('/auth/register').send({
